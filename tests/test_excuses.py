@@ -50,6 +50,18 @@ def test_compensation(plan, months, compensation):
 
 
 @pytest.mark.parametrize(
+    "days_down, expected",
+    [
+        (7, "un sticker de cheapGPT"),
+        (8, "un sticker de cheapGPT + un mes de descuento"),
+    ],
+)
+def test_long_outage_compensation(days_down, expected):
+    excuse = _generate("gratis", 0, "chat", "leve", days_down)
+    assert excuse.compensation == expected
+
+
+@pytest.mark.parametrize(
     "plan, service, severity, days_down",
     [
         ("gratis", "correo", "leve", 0),
