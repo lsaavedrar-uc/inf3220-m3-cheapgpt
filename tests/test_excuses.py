@@ -60,6 +60,21 @@ def test_long_outage_compensation(days_down, expected):
     excuse = _generate("gratis", 0, "chat", "leve", days_down)
     assert excuse.compensation == expected
 
+@pytest.mark.parametrize(
+    "plan, months, expected",
+    [
+        ("gratis", 0, "un sticker de cheapGPT (x2, por apocalipsis)"),
+        (
+            "premium_economico",
+            12,
+            "un mes gratis (de un plan que ya es casi gratis) (x2, por apocalipsis)",
+        ),
+    ],
+)
+def test_apocalyptic_outage_adds_double_compensation(plan, months, expected):
+    excuse = _generate(plan, months, "reclamos", "apocaliptica", 2)
+    assert excuse.compensation == expected
+
 
 @pytest.mark.parametrize(
     "plan, service, severity, days_down",
