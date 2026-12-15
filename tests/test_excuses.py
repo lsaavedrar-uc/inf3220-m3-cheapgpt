@@ -90,6 +90,17 @@ def test_invalid_input_raises_value_error(plan, service, severity, days_down):
         _generate(plan, 0, service, severity, days_down)
 
 
+def test_repeat_customer_gets_extra_compensation():
+    service = ExcuseService()
+    ana = Customer(name="Ana", plan="gratis", months_as_customer=0)
+    beto = Customer(name="Beto", plan="gratis", months_as_customer=0)
+    assert service.generate(ana, "chat", "leve", 0).compensation == "un sticker de cheapGPT"
+    assert service.generate(ana, "chat", "leve", 0).compensation == (
+        "un sticker de cheapGPT (y otro mas, por cliente reincidente)"
+    )
+    assert service.generate(beto, "chat", "leve", 0).compensation == "un sticker de cheapGPT"
+
+
 def test_numbers_and_most_affected_service():
     service = ExcuseService()
     ana = Customer(name="Ana", plan="gratis", months_as_customer=0)

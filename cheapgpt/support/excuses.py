@@ -123,6 +123,8 @@ class ExcuseService:
             compensation += " + un mes de descuento"
         if severity == "apocaliptica":
             compensation += " (x2, por apocalipsis)"
+        if any(excuse.customer_name == customer.name for excuse in self._history):
+            compensation += " (y otro mas, por cliente reincidente)"
         self._counter += 1
         excuse = Excuse(
             number=self._counter,
